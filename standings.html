@@ -238,7 +238,7 @@
     if (hh) {
       hhCard.innerHTML =
         '<div class="ex-h">High hand of the season</div>' +
-        '<div class="ex-hand">' + UI.esc(hh.label) + '</div>' +
+        '<div class="ex-hand">' + UI.esc(hh.full || hh.label) + '</div>' +
         '<div class="ex-who">' + hh.holders.map(h =>
           '<span>' + UI.avatar(h.name, "sm") + '<b>' + UI.esc(h.name) + '</b>' +
           '<small>' + UI.esc(BPL.fmtShort(h.date)) +
@@ -246,7 +246,7 @@
         '</div>' +
         (hh.holders.length > 1
           ? '<p class="tiny muted" style="margin:10px 0 0">' + hh.holders.length +
-            ' players tied — nobody has beaten it.</p>' : '');
+            ' players tied on the same hand — nobody has beaten it.</p>' : '');
     }
 
     const ko = document.getElementById("koBoard");

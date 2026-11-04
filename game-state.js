@@ -299,15 +299,24 @@
        ------------------------------------------------------------------- */
     highHand() { return S.highHand || null; },
 
-    claimHighHand(name, cat, note, force) {
+    /**
+     * `rank` is the card the hand is MADE of -- the quads rank, the trips in
+     * a boat, the top card of a flush. Without it quad tens and quad sevens
+     * are indistinguishable, which is how the season record sat tied between
+     * two hands that were never equal. Optional, because old records do not
+     * have it and a royal flush does not need it.
+     */
+    claimHighHand(name, cat, note, force, rank) {
       if (!name) return Promise.reject(new Error("Say who you are first"));
       if (BPL.handRank(cat) === 99) return Promise.reject(new Error("Pick a hand"));
+      const r = (typeof rank === "number" && BPL.CARD_ONE[rank]) ? rank : null;
       const cur = S.highHand;
-      if (!force && cur && BPL.handRank(cur.cat) <= BPL.handRank(cat)) {
+      if (!force && cur && BPL.compareHands(cur, { cat: cat, rank: r }) <= 0) {
         return Promise.reject(new Error(
-          cur.name + "'s " + BPL.handLabel(cur.cat).toLowerCase() + " still beats that."));
+          cur.name + "'s " + BPL.handFull(cur).toLowerCase() + " still beats that."));
       }
       const row = { name: name, cat: cat, at: DB.now() };
+      if (r !== null) row.rank = r;
       if (note) row.note = String(note).slice(0, 60);
       return DB.save("high hand", () => DB.set(BASE + "/highHand", row));
     },

@@ -1412,7 +1412,7 @@
     card.innerHTML =
       '<div class="hh-head"><span class="hh-t"><b>High hand</b>' +
         '<small>' + (cur
-          ? UI.esc(cur.name) + " — " + UI.esc(BPL.handLabel(cur.cat)) +
+          ? UI.esc(cur.name) + " — " + UI.esc(BPL.handFull(cur)) +
             (cur.note ? " (" + UI.esc(cur.note) + ")" : "")
           : "Nothing claimed tonight") + '</small></span></div>' +
       '<button class="btn btn-primary btn-block mt" id="btnHhSet" type="button">' +
@@ -1430,11 +1430,27 @@
       const hands = BPL.HANDS.map(h => ({ value: h.key, label: h.label }));
       UI.pick("What did " + name + " have?", hands).then(cat => {
         if (!cat) return;
-        const note = window.prompt("Anything to add? (e.g. \"quad 10s, ace kicker\")", "") || "";
-        /* force: the host is recording what he was told, not competing. */
-        Game.claimHighHand(name, cat, note.trim(), true).then(
-          () => { UI.toast(name + " — " + BPL.handLabel(cat), "ok"); render(); },
-          err => UI.toast(err.message, "bad"));
+        /* The card that MAKES the hand. Without it the season record cannot
+           tell quad tens from quad sevens and calls them tied -- which it
+           did, for two months. A royal flush is always the same hand, so it
+           is the one category we do not ask about. */
+        const cards = BPL.cardsFor(cat);
+        const askRank = cards.length
+          ? UI.pick(cat === "boat" ? "Full of what? (the three)"
+                  : BPL.HIGH_CARD_HANDS.indexOf(cat) !== -1 ? "Highest card?"
+                  : "Of what?", cards)
+          : Promise.resolve(null);
+        askRank.then(rank => {
+          if (cards.length && !rank) return;          // backed out of the picker
+          const note = window.prompt("Anything to add? (optional)", "") || "";
+          /* force: the host is recording what he was told, not competing. */
+          Game.claimHighHand(name, cat, note.trim(), true, rank ? Number(rank) : null).then(
+            () => {
+              UI.toast(name + " — " + BPL.handFull({ cat: cat, rank: rank ? Number(rank) : null }), "ok");
+              render();
+            },
+            err => UI.toast(err.message, "bad"));
+        });
       });
     });
   }

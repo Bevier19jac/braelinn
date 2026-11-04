@@ -62,6 +62,7 @@ const LEAGUE = {
     , { date: "2026-10-15", label: "Event 4", type: "regular", completed: false, note: "" }
     , { date: "2026-10-22", label: "Event 5", type: "regular", completed: false, note: "" }
     , { date: "2026-11-03", label: "Event 6", type: "regular", completed: false, note: "" }
+    , { date: "2026-12-01", label: "Event 7", type: "regular", completed: false, note: "" }
 
     /* ---- ADD THE REST HERE AS THE DATES COME IN -------------------------
        Copy a line, change the date and number. Keep them in date order.
@@ -334,7 +335,94 @@ const LEAGUE = {
       "trophies. Tod and Steele are level behind him on 6,700.\n\n" +
 
       "$900 through the door. $180 to the season kitty, $320 banked so far. $700 " +
-      "across four places, and $20 to Sprayberry for the scalp."
+      "across four places, and $20 to Sprayberry for the scalp.",
+
+    "2026-10-01":
+      "Sixteen came. Sixteen rebought. Two nights running now without a single " +
+      "man holding his nerve past the break, and $960 through the door on a $30 " +
+      "buy-in starts to look less like a game and more like a tax on impatience.\n\n" +
+
+      "Five new faces: Brian Reilly, Aaron, Drew, JH and Andy Kalina. Brian took " +
+      "fourth on his first night for $90, which is the kind of debut that makes a " +
+      "room quietly reassess you. Andy Kalina took sixteenth, which is the other " +
+      "kind of debut.\n\n" +
+
+      "Phil T arrived wearing the bounty and Jacob took it off him. Phil T out in " +
+      "tenth, Jacob fifth for $60 and the $20 scalp. That is two events running " +
+      "where the defending champion was put out by a man who finished nowhere " +
+      "near the top of the table. The crown is not protecting anybody.\n\n" +
+
+      "Guy closed it for $300, his first of the season. Eric C second for $180 " +
+      "and Tod third for $120.\n\n" +
+
+      "$960 in. $190 to the kitty. $750 across five places. Eric C still leads on " +
+      "11,700 with three cashes in three events and not one win; Guy sits 300 " +
+      "behind him holding the only trophy of the two.",
+
+    "2026-10-15":
+      "Thirteen came and the streak finally broke. Eleven rebought. Shane and " +
+      "Nate kept their hands in their pockets, and one of those two had never sat " +
+      "down at this table before.\n\n" +
+
+      "Shane went on the roster four hours before cards and finished fifth on one " +
+      "buy-in, two places better than the man whose kitchen it is.\n\n" +
+
+      "Guy was carrying $20 on his head and did not turn up, so nothing came off " +
+      "the top. His head keeps the price. The room simply never got the chance to " +
+      "collect it, which is a loophole somebody is going to notice eventually.\n\n" +
+
+      "Matt T took it for $260 and his first title. Aaron second for $160, " +
+      "Sprayberry third for $100, and Chris F fourth for $60 — the same Chris F " +
+      "who refused to rebuy on opening night and has now made the money.\n\n" +
+
+      "$720 in, $140 to the kitty, $580 across four. Erik V finished last of " +
+      "thirteen, four events after making the best hand anyone has shown.",
+
+    "2026-10-22":
+      "Nine came. Nine rebought. The smallest field of the season and still not " +
+      "one man walked away from a second thirty.\n\n" +
+
+      "Matt T had the $20 on his head and stayed home, so for the second event " +
+      "running a bounty went uncollected. Two champions in a row have now skipped " +
+      "the night their head was worth money, and neither of them paid for it.\n\n" +
+
+      "Phil T won it for $210, his second of the season. Guy second for $130. " +
+      "Sprayberry third for $90, back-to-back podiums for a man who has still not " +
+      "won a night.\n\n" +
+
+      "That second place put Guy on top of the season table for the first time, " +
+      "which is a strange way to take the lead — by turning up to the quiet one.\n\n" +
+
+      "$540 in, $110 to the kitty, $430 across three places.",
+
+    "2026-11-03":
+      "Nineteen. The biggest night Season 7 has seen, seventeen rebuys, $1,080 " +
+      "through the door, and six men at the table who had never played a Braelinn " +
+      "night before.\n\n" +
+
+      "Michael S was one of them. He did not rebuy. He knocked Phil T out and " +
+      "took the $20 riding on him, finished ninth and out of the money, and went " +
+      "home ahead on a single buy-in. Nineteen players and the most efficient " +
+      "night belonged to a man nobody had met.\n\n" +
+
+      "Nate finished second for $200. On opening night the host went out first in " +
+      "his own house, twelfth of twelve, and rebought for the privilege. Six " +
+      "events later he has his first money of the season, and he had to beat " +
+      "seventeen people to get it.\n\n" +
+
+      "Guy won it for $340 — his second title, and the bounty now rides on him. " +
+      "He made quads on the way through, sevens with an ace kicker, and it was " +
+      "not enough: Erik V has held the high hand since September with four tens " +
+      "and the same kicker. Quads in the biggest field of the year and still " +
+      "second best. Matt T third for $130, Aaron fourth for $100, Eric C fifth " +
+      "for $70.\n\n" +
+
+      "At the far end: Sprayberry nineteenth of nineteen, Phil T eighteenth. The " +
+      "defending champion and the man who had just taken a podium, bottom two in " +
+      "the largest field of the year.\n\n" +
+
+      "$1,080 in. $220 to the kitty. $840 across five places and $20 to Michael S " +
+      "for the scalp. Guy leads on 19,700 and the gap behind him is 2,500."
   },
 
   /* --------------------------------------------------------------------------
@@ -645,6 +733,62 @@ const BPL = {
     return h ? h.label : "";
   },
 
+  /* ---------------------------------------------------------- HAND RANKS
+
+     A category alone cannot settle an argument. Quad tens and quad sevens
+     are both "quads", and for two months the app called them tied, which is
+     wrong in front of anybody who plays. So alongside the category we store
+     the card that DEFINES the hand -- the quads rank, the trips in a full
+     house, the top card of a flush -- and break ties on it.
+
+     Records written before November 2026 have no rank. An unknown rank
+     never outranks a known one, and two unknowns stay genuinely tied: the
+     app refuses to invent a winner out of missing information. */
+  CARD_MANY: { 14:"aces", 13:"kings", 12:"queens", 11:"jacks", 10:"tens",
+               9:"nines", 8:"eights", 7:"sevens", 6:"sixes", 5:"fives",
+               4:"fours", 3:"threes", 2:"deuces" },
+  CARD_ONE:  { 14:"ace", 13:"king", 12:"queen", 11:"jack", 10:"ten",
+               9:"nine", 8:"eight", 7:"seven", 6:"six", 5:"five",
+               4:"four", 3:"three", 2:"deuce" },
+
+  /* These are named by their TOP card ("ace high"), not by the card they
+     are made of ("sevens"). A royal flush is always the same five cards. */
+  HIGH_CARD_HANDS: ["sflush", "flush", "straight"],
+  RANKLESS_HANDS:  ["royal"],
+
+  cardsFor(cat) {
+    if (BPL.RANKLESS_HANDS.indexOf(cat) !== -1) return [];
+    const many = BPL.HIGH_CARD_HANDS.indexOf(cat) === -1;
+    return [14,13,12,11,10,9,8,7,6,5,4,3,2].map(n => ({
+      value: n, label: many ? BPL.CARD_MANY[n] : BPL.CARD_ONE[n] + " high"
+    }));
+  },
+
+  /** "Four of a kind, sevens" -- or just the category when we were not told. */
+  handFull(h) {
+    if (!h || !h.cat) return "";
+    const label = BPL.handLabel(h.cat);
+    if (BPL.RANKLESS_HANDS.indexOf(h.cat) !== -1) return label;
+    if (typeof h.rank !== "number" || !BPL.CARD_ONE[h.rank]) return label;
+    return BPL.HIGH_CARD_HANDS.indexOf(h.cat) === -1
+      ? label + ", " + BPL.CARD_MANY[h.rank]
+      : label + ", " + BPL.CARD_ONE[h.rank] + " high";
+  },
+
+  /**
+   * Negative when a is the better hand, 0 when they are genuinely level.
+   * Category first, then the card. A missing rank scores -1, so it loses to
+   * every real card and ties only with another missing one.
+   */
+  compareHands(a, b) {
+    const ca = BPL.handRank(a && a.cat), cb = BPL.handRank(b && b.cat);
+    if (ca !== cb) return ca - cb;                    // lower index is better
+    if (BPL.RANKLESS_HANDS.indexOf(a.cat) !== -1) return 0;
+    const ra = typeof a.rank === "number" ? a.rank : -1;
+    const rb = typeof b.rank === "number" ? b.rank : -1;
+    return rb - ra;                                   // higher card is better
+  },
+
   /**
    * The best hand of the season, and everyone tied for it.
    * Returns null until somebody records one.
@@ -656,10 +800,13 @@ const BPL = {
       if (h && h.name && h.cat) all.push(Object.assign({ date: g.date }, h));
     });
     if (!all.length) return null;
-    const best = Math.min.apply(null, all.map(h => BPL.handRank(h.cat)));
-    const top = all.filter(h => BPL.handRank(h.cat) === best)
+    /* Best by category AND by the card that makes it, not category alone. */
+    const best = all.slice().sort(BPL.compareHands)[0];
+    const top = all.filter(h => BPL.compareHands(h, best) === 0)
                    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
-    return { cat: top[0].cat, label: BPL.handLabel(top[0].cat), holders: top };
+    return { cat: top[0].cat, rank: top[0].rank,
+             label: BPL.handLabel(top[0].cat),
+             full: BPL.handFull(top[0]), holders: top };
   },
 
   /** Knockout leaderboard, most first. Only games that recorded them count. */
