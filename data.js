@@ -62,7 +62,7 @@ const LEAGUE = {
     , { date: "2026-10-15", label: "Event 4", type: "regular", completed: false, note: "" }
     , { date: "2026-10-22", label: "Event 5", type: "regular", completed: false, note: "" }
     , { date: "2026-11-03", label: "Event 6", type: "regular", completed: false, note: "" }
-    , { date: "2026-12-01", label: "Event 7", type: "regular", completed: false, note: "" }
+    , { date: "2026-12-03", label: "Event 7", type: "regular", completed: false, note: "" }
 
     /* ---- ADD THE REST HERE AS THE DATES COME IN -------------------------
        Copy a line, change the date and number. Keep them in date order.
