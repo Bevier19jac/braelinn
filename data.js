@@ -64,6 +64,7 @@ const LEAGUE = {
     , { date: "2026-11-03", label: "Event 6", type: "regular", completed: false, note: "" }
     , { date: "2026-12-03", label: "Event 7", type: "regular", completed: false, note: "" }
     , { date: "2026-12-08", label: "Event 8", type: "regular", completed: false, note: "" }
+    , { date: "2026-12-22", label: "Event 9", type: "regular", completed: false, note: "" }
 
     /* ---- ADD THE REST HERE AS THE DATES COME IN -------------------------
        Copy a line, change the date and number. Keep them in date order.
@@ -423,7 +424,35 @@ const LEAGUE = {
       "the largest field of the year.\n\n" +
 
       "$1,080 in. $220 to the kitty. $840 across five places and $20 to Michael S " +
-      "for the scalp. Guy leads on 19,700 and the gap behind him is 2,500."
+      "for the scalp. Guy leads on 19,700 and the gap behind him is 2,500.",
+
+    "2026-12-03":
+      "Eleven came and ten rebought. Steele was the only one who played a single bullet.\n\n" +
+
+      "Phil T won it for $220, his third title of the season. Jacob finished second " +
+      "for $140, his best night yet. Chris P took third for $90 and Chris F fourth " +
+      "for $50.\n\n" +
+
+      "Guy was not there, so nobody had the bounty on them to collect and the " +
+      "$20 went uncollected. It moves to Phil T for the next game.\n\n" +
+
+      "$630 in. $130 to the kitty. $500 across four places. No high hand.",
+
+    "2026-12-08":
+      "Justin had played one night of Braelinn poker before this, a seventh-place " +
+      "finish on November 3. On his second night he won it, $210, ahead of eleven " +
+      "other players.\n\n" +
+
+      "Phil T walked in with the $20 on his head and Chris F took it, knocking him " +
+      "out. Phil T finished eleventh. Chris F then went on to second for $130, " +
+      "plus the bounty. Matt T took third for $90 and Shane fourth for $50.\n\n" +
+
+      "Guy finished fifth, one place out of the money, and still leads the season " +
+      "on 22,100. Jacob was twelfth.\n\n" +
+
+      "Twelve played and nine rebought. Shane, Nate and Steele all stayed on a " +
+      "single buy-in. $630 in, $130 to the kitty, $480 across four places and " +
+      "$20 to Chris F. No high hand. The bounty moves to Justin for the 22nd."
   },
 
   /* --------------------------------------------------------------------------
